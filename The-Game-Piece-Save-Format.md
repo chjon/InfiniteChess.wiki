@@ -11,13 +11,12 @@ The piece definition save format should be able to store each piece's name, text
 * **Texture**: This is the image that should be used to represent the game piece.
 
 ### Move Properties
-* **AttacksFriendlies**: This is whether the move can capture friendly pieces.
-* **AttacksEnemies**: This is whether the move can capture enemy pieces.
 * **BaseVector**: This is the basic translation vector for moving the piece.
 * **CanLeap**: This is whether the piece can be translated through other pieces.
 * **ChainedMoves**: This is a set of moves that can be executed immediately after the current one.
 * **EndsTurn**: Whether performing this move ends the player's turn.
 * **MovesEmpty**: This is whether the piece can move to empty positions.
+* **MoveID**: This is the move's index.
 * **NthStepRule**: This is a rule for when the move can be used based on how many times the piece has moved.
 * **ScalingRule**: This is a rule for how the base vector can be scaled.
 * **TargetMoves**: This is a set of moves that are applied to the move's auxiliary pieces.
