@@ -6,7 +6,7 @@ Lists are a way of grouping data. In `.def` and `.chess` files, lists can hold e
 The `[` and `]` characters are used to define the beginning and end of a list respectively. The `,` character is used as a separator character to separate list elements. Importantly, there must be a separator character after every element of a list, including the last element of the list.
 
 # Definitions
-Definitions are stored in `.def` files. Namely, InfiniteChess loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single [list](#lists) of [piece definitions](#Piece_Definition).
+Definitions are stored in `.def` files. Namely, InfiniteChess loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single [list](#lists) of [piece definitions](#Piece-Definition).
 
 ## Piece Definition
 A piece definition is a list of three elements which describe a piece's properties.
