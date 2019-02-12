@@ -26,51 +26,6 @@ A move definition is a list of eight elements which describe a move's properties
 7. The seventh element is a list of numRules, representing the number of times that the piece must have moved in order to execute this move.
 8. The eighth element is a list of targeting rules, representing conditions that must be met in order to execute this move.
 
-# Game Instances
-Instances of games are stored in `.chess` files. Namely, InfiniteChess loads game instances from the `input.def` file in the saves directory. A `.chess` file consists of a single list of three elements:
-1. The first element is a list of [teams](#teams), listed in the order in which they move.
-2. The second element is a non-negative integer representing the team that should make the next move.
-3. The third element is a list of pieces.
-
-## Teams
-A team is represented by a list of three elements.
-1. The first element is a non-negative integer which represents the team's identification number.
-2. The second element is the team's name, which is represented by a string.
-3. The third element is the team's [colour](#colours), which is applied to all of the team's pieces.
-
-### Colours
-Colours are stored in the RGBA format, and are represented by a list of four integers in the range `[0, 255]`:
-1. The first element represents the red component of the colour.
-2. The second element represents the green component of the colour.
-3. The third element represents the blue component of the colour.
-4. The fourth element is the colour's alpha value, which represents its opacity.
-
-## Pieces
-A piece is represented by a list of six elements:
-1. The first element is a string which represents the piece's type. This string must match the name of a definition in the `pieces.def` file.
-2. The second element is a non-negative integer which represents the piece's team. This integer must match the identification number of one of the teams defined earlier in the `.chess` file.
-3. The third element is a [vector](#vectors) which represents the piece's position on the board. Only one piece can be defined at each board position.
-4. The fourth element is an integer in the range [0, 3], which represents the direction that the piece faces.
-
-| Value | Direction |
-|-------|-----------|
-| `0`   | Up        |
-| `1`   | Down      |
-| `2`   | Left      |
-| `3`   | Right     |
-
-5. The fifth element is a non-negative integer that represents the number of moves that the piece has made.
-6. The sixth element is an integer that represents the piece's previous move. It should match the index of the last move. If the piece has not moved, this value should be `-1`.
-
-# Auxiliary Structures
-## Lists
-Lists are a way of grouping data. In `.def` and `.chess` files, lists can hold either items of data or other lists.
-
-The `[` and `]` characters are used to define the beginning and end of a list respectively. The `,` character is used as a separator character to separate list elements. Importantly, there must be a separator character after every element of a list, including the last element of the list.
-
-## Vectors
-Vectors are represented by a list of two integers. The first element of the list represents the vector's x-component, and the second element of the list represents the vector's y-component.
-
 ## NumRules
 A `NumRule` defines a comparison that should be performed with a value. NumRules are represented in by concatenating an [operator](#operators) with an integer value.
 
@@ -127,3 +82,48 @@ There are three actions that can be specified:
 | `move`    | [Vector](#vectors) | Indicates that the targeted piece should be moved.          |
 | `destroy` | None               | Indicates that the targeted piece should be destroyed.      |
 | `nothing` | None               | Indicates that nothing should happen to the targeted piece. |
+
+# Game Instances
+Instances of games are stored in `.chess` files. Namely, InfiniteChess loads game instances from the `input.def` file in the saves directory. A `.chess` file consists of a single list of three elements:
+1. The first element is a list of [teams](#teams), listed in the order in which they move.
+2. The second element is a non-negative integer representing the team that should make the next move.
+3. The third element is a list of pieces.
+
+## Teams
+A team is represented by a list of three elements.
+1. The first element is a non-negative integer which represents the team's identification number.
+2. The second element is the team's name, which is represented by a string.
+3. The third element is the team's [colour](#colours), which is applied to all of the team's pieces.
+
+### Colours
+Colours are stored in the RGBA format, and are represented by a list of four integers in the range `[0, 255]`:
+1. The first element represents the red component of the colour.
+2. The second element represents the green component of the colour.
+3. The third element represents the blue component of the colour.
+4. The fourth element is the colour's alpha value, which represents its opacity.
+
+## Pieces
+A piece is represented by a list of six elements:
+1. The first element is a string which represents the piece's type. This string must match the name of a definition in the `pieces.def` file.
+2. The second element is a non-negative integer which represents the piece's team. This integer must match the identification number of one of the teams defined earlier in the `.chess` file.
+3. The third element is a [vector](#vectors) which represents the piece's position on the board. Only one piece can be defined at each board position.
+4. The fourth element is an integer in the range [0, 3], which represents the direction that the piece faces.
+
+| Value | Direction |
+|-------|-----------|
+| `0`   | Up        |
+| `1`   | Down      |
+| `2`   | Left      |
+| `3`   | Right     |
+
+5. The fifth element is a non-negative integer that represents the number of moves that the piece has made.
+6. The sixth element is an integer that represents the piece's previous move. It should match the index of the last move. If the piece has not moved, this value should be `-1`.
+
+# Shared Structures
+## Lists
+Lists are a way of grouping data. In `.def` and `.chess` files, lists can hold either items of data or other lists.
+
+The `[` and `]` characters are used to define the beginning and end of a list respectively. The `,` character is used as a separator character to separate list elements. Importantly, there must be a separator character after every element of a list, including the last element of the list.
+
+## Vectors
+Vectors are represented by a list of two integers. The first element of the list represents the vector's x-component, and the second element of the list represents the vector's y-component.
