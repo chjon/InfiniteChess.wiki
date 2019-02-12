@@ -1,7 +1,7 @@
-InfiniteChess saves its resources in `.def` and `.chess` files. Both of these formats are based heavily on [lists](#lists). Lines starting with a `#` character are treated as comments, and are ignored when loading a file. Whitespace characters (including newlines) are also ignored when loading a file.
+**InfiniteChess** saves its resources in `.def` and `.chess` files. Both of these formats are based heavily on [lists](#lists). Lines starting with a `#` character are treated as comments, and are ignored when loading a file. Whitespace characters (including newlines) are also ignored when loading a file.
 
 # Definitions
-Definitions are stored in `.def` files. Namely, InfiniteChess loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single list of [piece definitions](#piece-definitions).
+Definitions are stored in `.def` files. Namely, **InfiniteChess** loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single list of [piece definitions](#piece-definitions).
 
 ## Piece Definitions
 A piece definition is a list of three elements which describe a piece's properties:
@@ -84,7 +84,7 @@ There are three actions that can be specified:
 | `nothing` | None               | Indicates that nothing should happen to the targeted piece. |
 
 # Game Instances
-Instances of games are stored in `.chess` files. Namely, InfiniteChess loads game instances from the `input.def` file in the saves directory. A `.chess` file consists of a single list of three elements:
+Instances of games are stored in `.chess` files. Namely, **InfiniteChess** loads game instances from the `input.def` file in the saves directory. A `.chess` file consists of a single list of three elements:
 1. The first element is a list of [teams](#teams), listed in the order in which they move.
 2. The second element is a non-negative integer representing the team that should make the next move.
 3. The third element is a list of pieces.
