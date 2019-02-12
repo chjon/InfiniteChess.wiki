@@ -14,14 +14,14 @@ A piece definition is a list of three elements which describe a piece's properti
 ## Move Definition
 A move definition is a list of eight elements which describe a move's properties:
 1. The first element is an integer, which is the move's identification number.
-2. The second element is a vector, which represents the base translation vector for the move.
+2. The second element is a [vector](#vectors), which represents the base translation vector for the move.
 3. The third element is a string of four binary digits.
 * The first bit represents whether executing the move ends the team's turn.
 * The second bit represents whether the move is symmetrical in the line x = 0; i.e., whether the x-component can change signs.
 * The third bit represents whether the move is symmetrical in the line y = 0; i.e., whether the y-component can change signs.
 * The fourth bit represent whether the move is symmetrical in the line y = x; i.e., whether the x and y components can be exchanged.
 4. The fourth element is a list of move identification numbers, representing moves that can be executed after this one.
-5. The fifth element is a list of numRules, representing the number of times the piece must jump over another piece in order to execute this move.
+5. The fifth element is a list of [numRules](#numrules), representing the number of times the piece must jump over another piece in order to execute this move.
 6. The sixth element is a list of numRules, representing the integer multiple of the base vector that must be made in order to execute this move.
 7. The seventh element is a list of numRules, representing the number of times that the piece must have moved in order to execute this move.
 8. The eighth element is a list of targeting rules, representing conditions that must be met in order to execute this move.
@@ -29,7 +29,54 @@ A move definition is a list of eight elements which describe a move's properties
 # Game Instances
 TODO
 
-# Lists
+# Auxiliary Structures
+## Lists
 Lists are a way of grouping data. In `.def` and `.chess` files, lists can hold either items of data or other lists.
 
 The `[` and `]` characters are used to define the beginning and end of a list respectively. The `,` character is used as a separator character to separate list elements. Importantly, there must be a separator character after every element of a list, including the last element of the list.
+
+## Vectors
+Vectors are represented by a list of two integers. The first element of the list represents the vector's x-component, and the second element of the list represents the vector's y-component.
+
+## NumRules
+A `NumRule` defines a comparison that should be performed with a value. NumRules are represented in by concatenating an [operator](#operators) with an integer value.
+
+### Operators
+There are six valid operators:
+
+| Symbol | Meaning                  |
+|--------|--------------------------|
+| `=`    | Equal                    |
+| `!=`   | Not equal                |
+| `<`    | Less than                |
+| `>`    | Greater than             |
+| `<=`   | Less than or equal to    |
+| `>=`   | Greater than or equal to |
+
+## Targeting Rules
+A `TargetingRule` describes a condition that must be met in order to make a move. Targeting rules are represented by a list of four elements:
+1. The first element is a vector that describes the position of interest relative to a move marker.
+2. The second element is a string representing the type of piece that must be at the targeted position in order to execute the move. The string can either be the desired piece type's name, or one of three special values:
+* The `*` character selects all pieces, including empty tiles.
+* The `+` character selects all pieces, excluding empty tiles.
+* The `!` character only selects empty tiles.
+3. The third element is the set of all the conditions that the selected piece must meet. It is represented by a list of [data specifiers](#data-specifiers). If the selected piece is an empty tile, these conditions are ignored.
+4. The fourth element is a list of [transformation rules](#transformation-rules), which represent the action that the targeted piece must perform when the move is executed.
+
+### Data Specifiers
+A data specifier describes the properties that a piece must have in order to be selected by a targeting rule. Data specifiers are represented by a list of two elements:
+1. The first element is the name of the criterion to check. There are three values that are currently supported:
+* `LastMove` specifies the index of a piece's previous move. If a piece has not yet moved, `LastMove` takes the value `-1`.
+* `NumMoves` specifies the number of times that a piece has moved. This can have any non-negative integer value.
+* `SameTeam` checks whether the targeted piece is on the same team as the piece that is selected for moving. If the pieces are on the same team, this takes the value `1`. Otherwise, it takes the value `0`.
+2. The second element is a [NumRule](#NumRules) that the first element must satisfy.
+
+### Transformation Rules
+Transformation rules represent actions that the targeted piece must take if the move is executed. A transformation rule is represented by a list of two elements:
+1. The first element is the name of the action to perform.
+2. The second element is a string which represents additional arguments for performing the action specified by the first element. If no additional arguments are required, the second element should be an empty string.
+
+There are three actions that can be specified:
+* `move` indicates that the targeted piece should be moved. A translation [vector](#vectors) must be provided as an argument if this is the specified action.
+* `destroy` indicates that the targeted piece should be destroyed. No arguments are required for this action.
+* `nothing` indicates that nothing should happen to the targeted piece when the move is executed. No arguments are required for this action.
