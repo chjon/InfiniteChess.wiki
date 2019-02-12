@@ -11,6 +11,8 @@ A piece definition is a list of three elements which describe a piece's properti
 * The second bit represents whether the piece is [royal](https://en.wikipedia.org/wiki/Fairy_chess_piece#Special_attributes).
 3. The third element is a list of [move definitions](#move-definition).
 
+A piece's texture is defined based on its name. **InfiniteChess** will search for a `.PNG` image file with the same name as the piece to be used as the piece's texture.
+
 ## Move Definition
 A move definition is a list of eight elements which describe a move's properties:
 1. The first element is an integer, which is the move's identification number.
