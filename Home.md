@@ -1,3 +1,3 @@
 Welcome to the **InfiniteChess** wiki!
 
-**InfiniteChess** is a game of [infinite chess](https://en.wikipedia.org/wiki/Infinite_chess) using [fairy chess pieces](https://en.wikipedia.org/wiki/Fairy_chess_piece).
+**InfiniteChess** is a game of [infinite chess](https://en.wikipedia.org/wiki/Infinite_chess) using [fairy chess pieces](https://en.wikipedia.org/wiki/Fairy_chess_piece). **InfiniteChess** was programmed with a data-driven design philosophy in mind, so most of the game's content is found in [resource files](https://github.com/chjon/InfiniteChess/wiki/Save-Formats), while the main program serves mainly as a game engine.
