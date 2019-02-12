@@ -1,9 +1,9 @@
 InfiniteChess saves its resources in `.def` and `.chess` files. Both of these formats are based heavily on [lists](#lists). Lines starting with a `#` character are treated as comments, and are ignored when loading a file. Whitespace characters (including newlines) are also ignored when loading a file.
 
 # Definitions
-Definitions are stored in `.def` files. Namely, InfiniteChess loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single list of [piece definitions](#piece-definition).
+Definitions are stored in `.def` files. Namely, InfiniteChess loads piece definitions from the `pieces.def` file in the resources directory. A `.def` file consists of a single list of [piece definitions](#piece-definitions).
 
-## Piece Definition
+## Piece Definitions
 A piece definition is a list of three elements which describe a piece's properties:
 1. The first element is a string of alphanumeric characters which represent the piece's name.
 2. The second element is a string of two binary digits.
@@ -27,7 +27,40 @@ A move definition is a list of eight elements which describe a move's properties
 8. The eighth element is a list of targeting rules, representing conditions that must be met in order to execute this move.
 
 # Game Instances
-TODO
+Instances of games are stored in `.chess` files. Namely, InfiniteChess loads game instances from the `input.def` file in the saves directory. A `.chess` file consists of a single list of three elements:
+1. The first element is a list of [teams](#teams), listed in the order in which they move.
+2. The second element is a non-negative integer representing the team that should make the next move.
+3. The third element is a list of pieces.
+
+## Teams
+A team is represented by a list of three elements.
+1. The first element is a non-negative integer which represents the team's identification number.
+2. The second element is the team's name, which is represented by a string.
+3. The third element is the team's [colour](#colours), which is applied to all of the team's pieces.
+
+### Colours
+Colours are stored in the RGBA format, and are represented by a list of four integers in the range `[0, 255]`:
+1. The first element represents the red component of the colour.
+2. The second element represents the green component of the colour.
+3. The third element represents the blue component of the colour.
+4. The fourth element is the colour's alpha value, which represents its opacity.
+
+## Pieces
+A piece is represented by a list of six elements:
+1. The first element is a string which represents the piece's type. This string must match the name of a definition in the `pieces.def` file.
+2. The second element is a non-negative integer which represents the piece's team. This integer must match the identification number of one of the teams defined earlier in the `.chess` file.
+3. The third element is a [vector](#vectors) which represents the piece's position on the board. Only one piece can be defined at each board position.
+4. The fourth element is an integer in the range [0, 3], which represents the direction that the piece faces.
+
+| Value | Direction |
+|-------|-----------|
+| `0`   | Up        |
+| `1`   | Down      |
+| `2`   | Left      |
+| `3`   | Right     |
+
+5. The fifth element is a non-negative integer that represents the number of moves that the piece has made.
+6. The sixth element is an integer that represents the piece's previous move. It should match the index of the last move. If the piece has not moved, this value should be `-1`.
 
 # Auxiliary Structures
 ## Lists
