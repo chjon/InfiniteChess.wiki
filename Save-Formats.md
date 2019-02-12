@@ -60,15 +60,26 @@ A `TargetingRule` describes a condition that must be met in order to make a move
 * The `*` character selects all pieces, including empty tiles.
 * The `+` character selects all pieces, excluding empty tiles.
 * The `!` character only selects empty tiles.
+
+| Symbol | Meaning                                    |
+|--------|--------------------------------------------|
+| `*`    | Selects all pieces, including empty tiles. |
+| `+`    | Selects all pieces, excluding empty tiles. |
+| `!`    | Only selects empty tiles.                  |
+
 3. The third element is the set of all the conditions that the selected piece must meet. It is represented by a list of [data specifiers](#data-specifiers). If the selected piece is an empty tile, these conditions are ignored.
 4. The fourth element is a list of [transformation rules](#transformation-rules), which represent the action that the targeted piece must perform when the move is executed.
 
 ### Data Specifiers
 A data specifier describes the properties that a piece must have in order to be selected by a targeting rule. Data specifiers are represented by a list of two elements:
 1. The first element is the name of the criterion to check. There are three values that are currently supported:
-* `LastMove` specifies the index of a piece's previous move. If a piece has not yet moved, `LastMove` takes the value `-1`.
-* `NumMoves` specifies the number of times that a piece has moved. This can have any non-negative integer value.
-* `SameTeam` checks whether the targeted piece is on the same team as the piece that is selected for moving. If the pieces are on the same team, this takes the value `1`. Otherwise, it takes the value `0`.
+
+| Symbol     | Meaning                                                                                             |
+|------------|-----------------------------------------------------------------------------------------------------|
+| `LastMove` | The index of a piece's previous move. If a piece has not yet moved, `LastMove` takes the value `-1`.|
+| `NumMoves` | The number of times that a piece has moved. This can have any non-negative integer value.           |
+| `SameTeam` | Whether the targeted piece is on the same team as the piece that is selected for moving. If the pieces are on the same team, this takes the value `1`. Otherwise, it takes the value `0`.                                     |
+
 2. The second element is a [NumRule](#NumRules) that the first element must satisfy.
 
 ### Transformation Rules
@@ -77,6 +88,9 @@ Transformation rules represent actions that the targeted piece must take if the 
 2. The second element is a string which represents additional arguments for performing the action specified by the first element. If no additional arguments are required, the second element should be an empty string.
 
 There are three actions that can be specified:
-* `move` indicates that the targeted piece should be moved. A translation [vector](#vectors) must be provided as an argument if this is the specified action.
-* `destroy` indicates that the targeted piece should be destroyed. No arguments are required for this action.
-* `nothing` indicates that nothing should happen to the targeted piece when the move is executed. No arguments are required for this action.
+
+| Action    | Arguments          | Meaning                                                     |
+|-----------|--------------------|-------------------------------------------------------------|
+| `move`    | [Vector](#vectors) | Indicates that the targeted piece should be moved.          |
+| `destroy` | None               | Indicates that the targeted piece should be destroyed.      |
+| `nothing` | None               | Indicates that nothing should happen to the targeted piece. |
